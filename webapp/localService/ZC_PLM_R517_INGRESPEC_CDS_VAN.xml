@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:Reference
+		Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference Uri="../../../sap/zc_plm_r517_ingrespec_cds/$metadata"><edmx:Include Namespace="ZC_PLM_R517_INGRESPEC_CDS" Alias="SAP"/></edmx:Reference>
+	<edmx:DataServices>
+		<Schema Namespace="zc_plm_r517_ingrespec_cds_van.v1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+			<Annotations Target="ZC_PLM_R517_INGRESPEC_CDS.ZC_PLM_R517_INGRESPECType">
+				<Annotation Term="UI.HeaderInfo">
+					<Record><PropertyValue Property="TypeName" String="Ingredients Where-used in Specification"/><PropertyValue Property="TypeNamePlural" String="Items"/></Record>
+				</Annotation>
+				<Annotation Term="UI.LineItem">
+					<Collection>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="subid_h"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="identIngri"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="subid"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="ident"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="subcat"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="matnr"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="werks"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="compavg"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="compexp"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="statusID"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="statusDesc"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.SelectionFields">
+					<Collection>
+						<PropertyPath>subid_h</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZC_PLM_R517_INGRESPEC_CDS.ZI_PLM_R517_SUBID_VHType/recn"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZC_PLM_R517_INGRESPEC_CDS.ZI_PLM_R517_SUBID_VHType/actn"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

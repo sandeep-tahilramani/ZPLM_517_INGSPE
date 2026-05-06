@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:Reference
+		Uri="https://sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZC_PLM_R517_INGRESPEC_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm"><Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+			<EntityType Name="ZC_PLM_R517_INGRESPECType" sap:label="Ingredients Where-used in Specification" sap:content-version="1">
+				<Key><PropertyRef Name="dataRecIngri"/><PropertyRef Name="dataRecSpec"/><PropertyRef Name="subid_h"/><PropertyRef Name="subcat_h"/><PropertyRef Name="subid"/><PropertyRef Name="matnr"/><PropertyRef Name="werks"/></Key><Property Name="dataRecIngri" Type="Edm.String" Nullable="false" MaxLength="20" sap:display-format="NonNegative"
+					sap:label="DataRec. SEQ.Num(Ingredients)" sap:quickinfo="Sequential Number of Data Record"/><Property Name="dataRecSpec" Type="Edm.String" Nullable="false" MaxLength="20" sap:display-format="NonNegative"
+					sap:label="DataRec. SEQ.Num(Specification)" sap:quickinfo="Sequential Number of Data Record"/><Property Name="subid_h" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase"
+					sap:label="Specification(Ingredients)" sap:quickinfo="Specification" sap:value-list="standard"/><Property Name="subcat_h" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase"
+					sap:label="Specification Type(Ingredients)" sap:quickinfo="Specification Type"/><Property Name="subid" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Specification"/><Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="Assigned Material"
+					sap:quickinfo="Material Number"/><Property Name="werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/><Property Name="identIngri" Type="Edm.String" MaxLength="132" sap:label="Ingredients Desc" sap:quickinfo="Identifier"/><Property Name="compcat" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Component Type"/><Property Name="compavg" Type="Edm.Decimal" Precision="10" Scale="4" sap:label="Component Value in Spec (Per 100g)"
+					sap:quickinfo="Target Value or Actual Value of a Component"/><Property Name="compexp" Type="Edm.String" MaxLength="3" sap:label="Component Unit" sap:quickinfo="Unit for Quantity Specification"
+					sap:semantics="unit-of-measure"/><Property Name="subcat" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Specification Type (Used-In)"
+					sap:quickinfo="Specification Type"/><Property Name="ident" Type="Edm.String" MaxLength="132" sap:label="Specification Description (Used-in)" sap:quickinfo="Identifier"/><Property Name="counter" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:label="Status MAX Counter"/><Property Name="statusID" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Status_ID"
+					sap:quickinfo="Status Identification"/><Property Name="statusDesc" Type="Edm.String" MaxLength="60" sap:label="Status Description"/><NavigationProperty Name="to_specVH" Relationship="ZC_PLM_R517_INGRESPEC_CDS.assoc_42C0BDDF64273B877977AF6659873A39"
+					FromRole="FromRole_assoc_42C0BDDF64273B877977AF6659873A39" ToRole="ToRole_assoc_42C0BDDF64273B877977AF6659873A39"/></EntityType>
+			<EntityType Name="ZI_PLM_R517_SUBID_VHType" sap:label="Valuehelp for Specification" sap:content-version="1">
+				<Key><PropertyRef Name="recn"/><PropertyRef Name="actn"/><PropertyRef Name="subid_h"/></Key><Property Name="recn" Type="Edm.String" Nullable="false" MaxLength="20" sap:display-format="NonNegative" sap:label="Seq. record number"
+					sap:quickinfo="Sequential Number of Data Record"/><Property Name="actn" Type="Edm.String" Nullable="false" MaxLength="20" sap:display-format="NonNegative" sap:label="Change State"
+					sap:quickinfo="Sequential Number of the Change State"/><Property Name="subid_h" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Specification"/><Property Name="ident" Type="Edm.String" MaxLength="132" sap:label="Identifier"/></EntityType>
+			<Association Name="assoc_42C0BDDF64273B877977AF6659873A39" sap:content-version="1"><End Type="ZC_PLM_R517_INGRESPEC_CDS.ZC_PLM_R517_INGRESPECType" Multiplicity="1" Role="FromRole_assoc_42C0BDDF64273B877977AF6659873A39"/><End Type="ZC_PLM_R517_INGRESPEC_CDS.ZI_PLM_R517_SUBID_VHType" Multiplicity="0..1" Role="ToRole_assoc_42C0BDDF64273B877977AF6659873A39"/></Association>
+			<EntityContainer Name="ZC_PLM_R517_INGRESPEC_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ZC_PLM_R517_INGRESPEC" EntityType="ZC_PLM_R517_INGRESPEC_CDS.ZC_PLM_R517_INGRESPECType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZI_PLM_R517_SUBID_VH" EntityType="ZC_PLM_R517_INGRESPEC_CDS.ZI_PLM_R517_SUBID_VHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+				<AssociationSet Name="assoc_42C0BDDF64273B877977AF6659873A39" Association="ZC_PLM_R517_INGRESPEC_CDS.assoc_42C0BDDF64273B877977AF6659873A39"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PLM_R517_INGRESPEC" Role="FromRole_assoc_42C0BDDF64273B877977AF6659873A39"/><End EntitySet="ZI_PLM_R517_SUBID_VH" Role="ToRole_assoc_42C0BDDF64273B877977AF6659873A39"/></AssociationSet>
+			</EntityContainer>
+			<Annotations Target="ZC_PLM_R517_INGRESPEC_CDS.ZC_PLM_R517_INGRESPECType/subid_h" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Valuehelp for Specification "/><PropertyValue Property="CollectionPath" String="ZI_PLM_R517_SUBID_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="subid_h"/><PropertyValue Property="ValueListProperty" String="subid_h"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="ident"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_PLM_R517_INGRESPEC_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_PLM_R517_INGRESPEC_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
